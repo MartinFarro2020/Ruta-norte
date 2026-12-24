@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/styles.css">
+    <title>Contacto | Ruta Norte Cantabria</title>
+</head>
+<body>
+    <!-- Menú inyectado automáticamente -->
+    <div id="header-placeholder"></div>
+
+    <main class="pagina-raza">
+
+        <!-- BLOQUE 1: INFORMACIÓN DE CONTACTO + FORMULARIO EN TARJETA -->
+        <section class="intro-raza">
+            <div class="contenedor grid-contacto">
+
+                <!-- Columna Izquierda: Datos directos y atención -->
+                <div class="contacto-info">
+                    <span class="etiqueta">ATENCIÓN PERSONALIZADA EN CANTABRIA</span>
+                    <h1>¡Pregunta lo que necesites!</h1>
+                    <p>
+                        Si deseas consultar disponibilidad de próximas camadas de <strong>Alaskan Malamute</strong> o <strong>Norwich Terrier</strong>, reservar plaza en nuestra residencia o pedir cita en peluquería canina, escríbenos o llámanos directamente.
+                    </p>
+
+                    <div class="lista-contacto-directo">
+                        <div class="item-contacto">
+                            <span class="icono-contacto">✉️</span>
+                            <div>
+                                <strong>Correo electrónico</strong>
+                                <a href="mailto:rutanorte@rutanorte.net">rutanorte@rutanorte.net</a>
+                            </div>
+                        </div>
+
+                        <div class="item-contacto">
+                            <span class="icono-contacto">📞</span>
+                            <div>
+                                <strong>Teléfono y WhatsApp</strong>
+                                <a href="tel:+34686457949">+34 686 45 79 49</a>
+                            </div>
+                        </div>
+
+                        <div class="item-contacto">
+                            <span class="icono-contacto">📍</span>
+                            <div>
+                                <strong>Ubicación del centro</strong>
+                                <span>Barrio Río Negro, 9 · 39795 Escalante, Cantabria</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nota-cita">
+                        <strong>Visitas con cita previa:</strong> Para garantizar la tranquilidad de nuestros perros y atenderte con calma, concertamos todas las visitas de forma personalizada.
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario moderno -->
+                <div class="tarjeta-formulario">
+                    <form action="#" method="POST" class="form-ruta-norte">
+                        <div class="form-fila-doble">
+                            <div class="form-grupo">
+                                <label for="nombre">Nombre *</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="apellidos">Apellidos</label>
+                                <input type="text" id="apellidos" name="apellidos" placeholder="Tus apellidos">
+                            </div>
+                        </div>
+
+                        <div class="form-fila-doble">
+                            <div class="form-grupo">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="telefono">Teléfono *</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-fila-doble">
+                            <div class="form-grupo">
+                                <label for="fecha">Fecha preferida *</label>
+                                <input type="date" id="fecha" name="fecha" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="hora">Hora *</label>
+                                <input type="time" id="hora" name="hora" value="10:00" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label>Elige los servicios que deseas</label>
+                            <div class="grupo-checkbox">
+                                <label class="check-pill">
+                                    <input type="checkbox" name="servicio" value="informacion">
+                                    <span>Información / Camadas</span>
+                                </label>
+                                <label class="check-pill">
+                                    <input type="checkbox" name="servicio" value="peluqueria">
+                                    <span>Peluquería</span>
+                                </label>
+                                <label class="check-pill">
+                                    <input type="checkbox" name="servicio" value="residencia">
+                                    <span>Residencia</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="mensaje">Cuéntanos lo que quieras</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Indícanos la raza, fechas de estancia o cualquier consulta..."></textarea>
+                        </div>
+
+                        <div class="form-privacidad">
+                            <label>
+                                <input type="checkbox" name="privacidad" required>
+                                <span>Acepto y consiento expresamente poder escribirme, contactar y ampliar información sobre las camadas y otros servicios relacionados. Puedes consultar nuestra <a href="privacidad.html" class="enlace-inline">política de privacidad</a>.</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-terracota btn-enviar">Enviar Consulta →</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BLOQUE 2: MAPA ESTILIZADO DE ESCALANTE -->
+        <section class="seccion-mapa">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <span class="etiqueta">CÓMO LLEGAR</span>
+                    <h2>Encuéntranos en Escalante, Cantabria</h2>
+                </div>
+
+                <div class="mapa-estilizado">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d185820.2231833708!2d-3.9677542136418595!3d43.305027152444026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4ec761d3f27c83%3A0x241d2d7985d8e197!2sRuta%20Norte!5e0!3m2!1ses-419!2ses!4v1798047376945!5m2!1ses-419!2ses" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>                     
+                        
+                
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página inyectado automáticamente -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
