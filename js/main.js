@@ -71,3 +71,16 @@ document.addEventListener('DOMContentLoaded', () => {
     btnNext.addEventListener('click', () => mostrarSlide(indiceActual + 1));
   });
 });
+
+// Abrir/cerrar menú hamburguesa en móvil (funciona con header cargado por fetch)
+document.addEventListener('click', (e) => {
+  const btnMenu = e.target.closest('.menu-toggle');
+  if (btnMenu) {
+    const navLinks = document.querySelector('.nav-links');
+    if (navLinks) {
+      const abierto = navLinks.classList.toggle('abierto');
+      btnMenu.setAttribute('aria-expanded', abierto);
+      btnMenu.textContent = abierto ? '✕' : '☰';
+    }
+  }
+});

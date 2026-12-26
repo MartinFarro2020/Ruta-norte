@@ -1071,3 +1071,130 @@ body:not(.inicio) .navbar {
     text-align: center;
   }
 }
+
+
+/*--------- Responsive ---------*/
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Botón hamburguesa oculto en escritorio */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--color-blanco);
+  font-size: 1.5rem;
+  padding: 4px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* --- TABLETS (hasta 900px) --- */
+@media (max-width: 900px) {
+  .grid-dos-columnas,
+  .grid-contacto,
+  .ficha-perro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ficha-perro.invertida .ficha-galeria {
+    order: 0; /* En móvil siempre mantiene el mismo orden visual */
+  }
+
+  .hero {
+    justify-content: center;
+    text-align: center;
+    padding: 120px 6% 60px;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(18, 15, 13, 0.82) 100%),
+      url('../img/portada_perros.jpg') center/cover no-repeat;
+  }
+
+  .hero-botones {
+    justify-content: center;
+  }
+}
+
+/* --- MÓVILES (hasta 768px) --- */
+@media (max-width: 768px) {
+  /* Menú hamburguesa desplegable */
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: rgba(28, 24, 21, 0.96);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 6%;
+    gap: 16px;
+    border-bottom: 3px solid var(--color-terracota);
+  }
+
+  .nav-links.abierto {
+    display: flex;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown-content {
+    position: static;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: none;
+    border-top: none;
+    border-left: 2px solid var(--color-terracota);
+    margin-top: 8px;
+    padding-left: 10px;
+  }
+
+  .dropdown-content a {
+    color: var(--color-blanco);
+  }
+
+  /* Grids seguros para pantallas de 320px */
+  .grid-tarjetas,
+  .grid-dos-tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  /* Ajuste de alturas y rellenos en móvil */
+  .ficha-info,
+  .tarjeta-editorial,
+  .caja-visita {
+    padding: 24px 20px;
+  }
+
+  .ficha-cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ficha-galeria,
+  .carrusel-ficha,
+  .carrusel-slides,
+  .carrusel-slides .slide,
+  .intro-imagen img {
+    height: 300px;
+    min-height: 300px;
+    max-height: 300px;
+  }
+
+  .metricas-confianza {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
