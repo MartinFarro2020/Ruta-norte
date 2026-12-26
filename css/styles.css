@@ -1,6 +1,6 @@
 
 /* --- VARIABLES DE COLOR Y FUENTES --- */
-:root {
+/* :root {
   --color-fondo: #FAF6F0;
   --color-blanco: #FFFFFF;
   --color-texto: #4D4946;
@@ -8,7 +8,21 @@
   --color-terracota-hover: #B84A27;
   --fuente-titulos: 'Playfair Display', Georgia, serif;
   --fuente-cuerpo: 'Plus Jakarta Sans', system-ui, sans-serif;
+} */
+
+/* --- NUEVA PALETA DE EXPOSICIÓN (AZUL PETRÓLEO, TURQUESA Y MARFIL) --- */
+:root {
+  --color-fondo: #F4F7F8;           /* Marfil hielo muy suave (luminoso para el interior) */
+  --color-blanco: #FFFFFF;
+  --color-texto: #0E222B;           /* Azul noche profundo para títulos */
+  --color-parrafo: #3A4F59;         /* Gris pizarra azulado para lectura */
+  --color-terracota: #26657A;       /* Azul petróleo principal (sustituye al terracota en botones y acentos) */
+  --color-terracota-hover: #1B4656; /* Azul pizarra oscuro al pasar el ratón */
+  --color-turquesa-claro: #68B5C8;  /* Filete y brillo aguamarina de exposición */
+  --fuente-titulos: 'Playfair Display', Georgia, serif;
+  --fuente-cuerpo: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
+
 
 * {
   box-sizing: border-box;
@@ -17,13 +31,19 @@
 }
 
 body {
+  /* background-color: var(--color-fondo);
+  color: var(--color-texto); */
   background-color: var(--color-fondo);
-  color: var(--color-texto);
+  color: var(--color-parrafo);
   font-family: var(--fuente-cuerpo);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+h1, h2, h3, h4 {
+  color: var(--color-texto);
 }
 
 /* --- BARRA SUPERIOR (adaptada a tu header.html) --- */
@@ -43,8 +63,17 @@ body {
 }
 
 body:not(.inicio) .navbar {
-    background: rgba(35,30,27,0.88);
-    backdrop-filter: blur(8px);
+    /* background: rgba(35,30,27,0.88);
+    backdrop-filter: blur(8px); */
+  background: linear-gradient(90deg, #0E222B 0%, #1B4656 100%);
+  border-bottom: 2px solid var(--color-turquesa-claro);
+  box-shadow: 0 4px 18px rgba(14, 34, 43, 0.25);
+}
+
+body:not(.inicio) .nav-links a:hover,
+body:not(.inicio) .nav-links a.activo,
+body:not(.inicio) .dropdown:hover .dropbtn {
+  color: var(--color-turquesa-claro);
 }
 
 .logo {
@@ -93,21 +122,30 @@ body:not(.inicio) .navbar {
   top: 100%;
   left: 0;
   min-width: 200px;
-  background-color: #231F1D;
+  /* background-color: #231F1D;
   border-radius: 8px;
-  padding: 8px 0;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  border-top: 3px solid var(--color-terracota);
+  border-top: 3px solid var(--color-terracota); */
+  background-color: var(--color-blanco);
+  border-radius: 0 0 10px 10px;
+  border-top: 3px solid var(--color-turquesa-claro);
+  box-shadow: 0 12px 28px rgba(14, 34, 43, 0.18);
+  padding: 8px 0;
 }
 
 .dropdown-content a {
+  /* estas dos lineas son del nuevo diseño */
+  color: var(--color-texto);
+  text-shadow: none;
   display: block;
   padding: 10px 18px;
   font-size: 0.9rem;
 }
 
 .dropdown-content a:hover {
-  background-color: rgba(217, 107, 67, 0.15);
+  /* background-color: rgba(217, 107, 67, 0.15); */
+  background-color: #EBF2F5;
+  color: var(--color-terracota);
 }
 
 .dropdown:hover .dropdown-content {
@@ -116,7 +154,7 @@ body:not(.inicio) .navbar {
 
 /* --- PORTADA HERO (index.html) --- */
 .hero {
-  position: relative;
+  /* position: relative;
   min-height: 98vh;
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.08) 30%, rgba(18, 15, 13, 0.68) 100%),
@@ -125,7 +163,20 @@ body:not(.inicio) .navbar {
   align-items: center;
   justify-content: flex-end;
   padding: 110px 8% 60px;
-  border-bottom: 5px solid var(--color-terracota);
+  border-bottom: 5px solid var(--color-terracota); */
+  position: relative;
+  min-height: 94vh;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 30%, rgba(14, 34, 43, 0.72) 100%),
+    url('../img/portada_perros.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 110px 8% 90px;
+  /* Marco lateral y superior estilo lámina clásica */
+  border-left: 18px solid #1B4656;
+  border-right: 18px solid #1B4656;
+  border-bottom: none;
 }
 
 .hero-contenido {
@@ -139,6 +190,7 @@ body:not(.inicio) .navbar {
   font-weight: 700;
   line-height: 1.15;
   margin-bottom: 18px;
+  color: var(--color-blanco);
 }
 
 .hero-contenido p {
@@ -154,20 +206,67 @@ body:not(.inicio) .navbar {
 }
 
 .btn-terracota {
-  background-color: var(--color-terracota);
+  /* background-color: var(--color-terracota);
   color: var(--color-blanco);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
   padding: 13px 28px;
   border-radius: 50px;
-  transition: background-color 0.25s ease, transform 0.2s ease;
+  transition: background-color 0.25s ease, transform 0.2s ease; */
+display: inline-block;
+  background: linear-gradient(180deg, #2D758C 0%, #1B4656 100%);
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 28px;
+  border-radius: 50px;
+  border: 1px solid var(--color-turquesa-claro);
+  box-shadow: 0 4px 15px rgba(14, 34, 43, 0.35);
+  transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+
 }
 
 .btn-terracota:hover {
-  background-color: var(--color-terracota-hover);
+  /* background-color: var(--color-terracota-hover);
+  transform: translateY(-2px); */
+  background: #1B4656;
+  border-color: var(--color-blanco);
   transform: translateY(-2px);
 }
+
+/* Cinta inferior de exposición en la portada */
+.cinta-exposicion {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #163744 0%, #0E222B 100%);
+  border-top: 2px solid var(--color-turquesa-claro);
+  border-bottom: 2px solid var(--color-turquesa-claro);
+  color: #E6F2F5;
+  text-align: center;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+/* --- AJUSTE DE TARJETAS Y BORDES AL NUEVO TONO AZULADO --- */
+.tarjeta,
+.tarjeta-editorial,
+.tarjeta-formulario,
+.item-contacto,
+.ficha-perro {
+  border-color: #D6E2E7;
+}
+
+
+
+
 
 /* --- PÁGINAS INTERIORES (quienes_somos, residencia, etc.) --- */
 .pagina-interior {
@@ -214,7 +313,8 @@ body:not(.inicio) .navbar {
   background-color: var(--color-blanco);
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #EAE2D6;
+  /* border: 1px solid #EAE2D6; */
+  border: 1px solid;
   box-shadow: 0 6px 20px rgba(77, 73, 70, 0.06);
   transition: transform 0.25s ease;
 }
@@ -309,7 +409,8 @@ body:not(.inicio) .navbar {
   background-color: var(--color-blanco);
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid #EAE2D6;
+  /* border: 1px solid #EAE2D6; */
+  border: 1px solid;
   box-shadow: 0 8px 24px rgba(77, 73, 70, 0.06);
   margin-bottom: 40px;
 }
@@ -378,8 +479,8 @@ body:not(.inicio) .navbar {
 }
 
 .etiquetas-titulos span {
-  background-color: #FAF6F0;
-  border: 1px solid #E5D9C8;
+  /* background-color: #FAF6F0;
+  border: 1px solid #E5D9C8; */
   color: var(--color-texto);
   font-size: 0.85rem;
   font-weight: 500;
@@ -387,6 +488,17 @@ body:not(.inicio) .navbar {
   border-radius: 6px;
 }
 
+.etiquetas-titulos span,
+.pill-enlace,
+.check-pill {
+  background-color: #EEF4F6;
+  border-color: #C8D9E0;
+}
+
+.banda-servicios,
+.nota-cita {
+  background-color: #E7EFF2;
+}
 
 
 /* --- RESPONSIVE MÓVIL --- */
@@ -595,7 +707,8 @@ body:not(.inicio) .navbar {
   background-color: var(--color-blanco);
   padding: 36px;
   border-radius: 16px;
-  border: 1px solid #E5D9C8;
+  /* border: 1px solid #E5D9C8; */
+  border: 1px solid;
   box-shadow: 0 6px 20px rgba(77, 73, 70, 0.05);
 }
 
@@ -642,7 +755,8 @@ body:not(.inicio) .navbar {
 
 .caja-visita {
   background-color: var(--color-blanco);
-  border: 1px solid #EAE2D6;
+  /* border: 1px solid #EAE2D6; */
+  border: 1px solid;
   border-left: 6px solid var(--color-terracota);
   border-radius: 16px;
   padding: 44px;
@@ -707,7 +821,8 @@ body:not(.inicio) .navbar {
   background-color: var(--color-blanco);
   padding: 16px 20px;
   border-radius: 12px;
-  border: 1px solid #EAE2D6;
+  /* border: 1px solid #EAE2D6; */
+  border: 1px solid;
 }
 
 .icono-contacto {
@@ -890,8 +1005,10 @@ body:not(.inicio) .navbar {
 
 /* --- PIE DE PÁGINA CÁLIDO Y PROFESIONAL --- */
 .footer-ruta-norte {
-  background-color: #EFECE6;
-  border-top: 4px solid var(--color-terracota);
+  /* background-color: #EFECE6;
+  border-top: 4px solid var(--color-terracota); */
+    background-color: #E7EFF2;
+  border-top: 4px solid #1B4656;
   color: var(--color-texto);
   margin-top: auto;
 }
@@ -1027,10 +1144,17 @@ body:not(.inicio) .navbar {
 
 /* Franja inferior */
 .footer-bottom {
-  background-color: #E5DFD5;
+  /* background-color: #E5DFD5;
+  color: #68635F; */
+    background-color: #0E222B;
+  color: #CFE0E6;
   padding: 18px 24px;
   font-size: 0.85rem;
-  color: #68635F;
+  
+}
+
+.footer-bottom a {
+  color: var(--color-turquesa-claro);
 }
 
 .footer-bottom-flex {
@@ -1047,7 +1171,9 @@ body:not(.inicio) .navbar {
 }
 
 .footer-legales a {
-  color: #5C5753;
+  /* color: #5C5753;
+  text-decoration: none; */
+    color: var(--color-turquesa-claro);
   text-decoration: none;
 }
 
@@ -1113,8 +1239,16 @@ html, body {
     align-items: center;
     text-align: center;
     padding: 0;
-    background: #231F1D; /* Fondo oscuro cálido para el bloque de texto inferior */
+    /* background: #231F1D; Fondo oscuro cálido para el bloque de texto inferior */
+    background: #0E222B;
   }
+
+    .hero {
+    border-left: none;
+    border-right: none;
+    padding-bottom: 40px;
+  }
+
 
   /* Pseudo-elemento que muestra la foto completa con ambos perros sin recortar */
   .hero::before {
@@ -1124,7 +1258,7 @@ html, body {
     aspect-ratio: 16 / 9; /* Mantiene la proporción exacta de tu foto horizontal */
     min-height: 250px;
     background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 40%, rgba(35, 31, 29, 1) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 40%, rgba(14, 34, 43, 1) 100%),
       url('../img/portada_perros.jpg') 25% center / cover no-repeat;
   }
 
@@ -1135,6 +1269,12 @@ html, body {
 
   .hero-botones {
     justify-content: center;
+  }
+
+  .cinta-exposicion {
+    position: relative;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
   }
 }
 
@@ -1151,7 +1291,8 @@ html, body {
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: rgba(28, 24, 21, 0.96);
+    /* background-color: rgba(28, 24, 21, 0.96); */
+    background-color: rgba(14, 34, 43, 0.97);
     backdrop-filter: blur(10px);
     flex-direction: column;
     align-items: flex-start;
@@ -1159,7 +1300,7 @@ html, body {
     gap: 16px;
     border-bottom: 3px solid var(--color-terracota);
   }
-
+s
   .nav-links.abierto {
     display: flex;
   }
@@ -1215,5 +1356,6 @@ html, body {
   .metricas-confianza {
     grid-template-columns: 1fr;
     gap: 12px;
+    border: 1px solid;
   }
 }
