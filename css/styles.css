@@ -1280,6 +1280,11 @@ html, body {
 
 /* --- MÓVILES (hasta 768px) --- */
 @media (max-width: 768px) {
+  .logo {
+    width: auto;
+    flex-shrink: 0;
+  }
+
 
   .logo img {
     width: auto;
@@ -1307,6 +1312,7 @@ html, body {
     padding: 20px 6%;
     gap: 16px;
     border-bottom: 3px solid var(--color-terracota);
+    z-index: 1002;
   }
 s
   .nav-links.abierto {
