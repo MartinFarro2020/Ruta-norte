@@ -76,9 +76,9 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('click', (e) => {
   const btnMenu = e.target.closest('.menu-toggle');
   if (btnMenu) {
-    const navLinks = document.querySelector('.nav-links');
-    if (navLinks) {
-      const abierto = navLinks.classList.toggle('abierto');
+    const navContenedor = document.querySelector('.nav-contenedor');
+    if(navContenedor){
+      const abierto = navContenedor.classList.toggle('abierto');
       btnMenu.setAttribute('aria-expanded', abierto);
       btnMenu.textContent = abierto ? '✕' : '☰';
     }
