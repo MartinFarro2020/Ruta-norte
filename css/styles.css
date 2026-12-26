@@ -1105,13 +1105,32 @@ html, body {
     order: 0; /* En móvil siempre mantiene el mismo orden visual */
   }
 
+  /* Portada en móvil: muestra la foto horizontal completa arriba y el texto debajo */
   .hero {
-    justify-content: center;
+    min-height: auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
     text-align: center;
-    padding: 120px 6% 60px;
+    padding: 0;
+    background: #231F1D; /* Fondo oscuro cálido para el bloque de texto inferior */
+  }
+
+  /* Pseudo-elemento que muestra la foto completa con ambos perros sin recortar */
+  .hero::before {
+    content: "";
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Mantiene la proporción exacta de tu foto horizontal */
+    min-height: 250px;
     background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(18, 15, 13, 0.82) 100%),
-      url('../img/portada_perros.jpg') center/cover no-repeat;
+      linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 40%, rgba(35, 31, 29, 1) 100%),
+      url('../img/portada_perros.jpg') 25% center / cover no-repeat;
+  }
+
+  .hero-contenido {
+    max-width: 100%;
+    padding: 16px 24px 48px;
   }
 
   .hero-botones {
