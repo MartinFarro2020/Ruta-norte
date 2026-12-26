@@ -1314,7 +1314,7 @@ html, body {
     border-bottom: 3px solid var(--color-terracota);
     z-index: 1002;
   }
-s
+
   .nav-links.abierto {
     display: flex;
   }
