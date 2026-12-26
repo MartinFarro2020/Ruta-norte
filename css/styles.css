@@ -1280,9 +1280,17 @@ html, body {
 
 /* --- MÓVILES (hasta 768px) --- */
 @media (max-width: 768px) {
+
+  .logo img {
+    width: auto;
+    height: 54px;
+  }
   /* Menú hamburguesa desplegable */
   .menu-toggle {
     display: block;
+    position: relative;
+    z-index: 1005; /* Asegura que reciba el toque por encima de cualquier capa */
+  
   }
 
   .nav-links {
